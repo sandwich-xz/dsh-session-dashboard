@@ -46,7 +46,7 @@ dsh plugin --profile <你的 profile> remove @local/runtime-overview
 
 ## 兼容性
 
-- 需要 DeepSeek Harness 0.2.0-rc.2 或更新版本。
+- 需要 DeepSeek Harness 0.2.2-rc.2 或更新版本。
 - 费用与最近输入依赖已安装的 `dsh-context`；没有它时这些位置显示「—」，其余功能不受影响。
 - 只用主题变量着色，跟随 DSH 的明暗主题和皮肤。
 

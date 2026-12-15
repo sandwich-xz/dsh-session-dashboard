@@ -216,7 +216,6 @@ window.__ModuleLoader__.load({
 
     const EMPTY_LIST = { ids: [], byId: {}, phase: 'pending', projectionsBySession: {} }
     const EMPTY_WORKSPACES = { items: [] }
-    const EMPTY_STATUS = new Map()
 
     /** First moment this plugin observed each session running, for a live duration. */
     const startedAt = new Map()
@@ -642,12 +641,7 @@ window.__ModuleLoader__.load({
         const snapshot = useSnapshot(list, EMPTY_LIST)
         const workspaces = optional(ctx, 'workspaces')
         const workspaceSnapshot = useSnapshot(workspaces && workspaces.list ? workspaces.list : undefined, EMPTY_WORKSPACES)
-        const uiSession = optional(ctx, 'uiSession')
-        const serviceStatus = useSnapshot(uiSession && uiSession.sessionStatus ? uiSession.sessionStatus : undefined, EMPTY_STATUS)
-        const propStatus = props && typeof props.useSessionStatus === 'function'
-          ? props.useSessionStatus(function (value) { return value })
-          : undefined
-        const statusMap = propStatus || serviceStatus
+        const statusMap = props.useSessionStatus(function (value) { return value })
         const board = useTaskBoard()
         const titles = workspaceTitles(workspaceSnapshot)
         const boardTasks = boardRunningTasks(board)
@@ -979,6 +973,6 @@ window.__ModuleLoader__.load({
       }, 'runtime-overview: slots')
     }
 
-    return { inject: ['slots'], apply: apply }
+    return { inject: ['slots', 'uiSession.sessionStatus'], apply: apply }
   }
 })
